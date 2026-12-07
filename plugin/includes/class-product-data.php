@@ -16,12 +16,12 @@ if (!defined('ABSPATH')) {
 
 class ProductData
 {
-    public const INTAKTE_DATE = '_sf_intake_date';
+    public const INTAKE_DATE = '_sf_intake_date';
     public const FLOOR_PRICE = '_sf_floor_price';
 
     public static function intake_date(WC_Product $product): ?string
     {
-        $date = $product->get_meta(self::INTAKTE_DATE);
+        $date = $product->get_meta(self::INTAKE_DATE);
         return $date !== '' ? $date : null;
     }
 

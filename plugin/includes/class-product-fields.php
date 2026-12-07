@@ -51,8 +51,19 @@ class ProductFields
         }
 
         if (isset($_POST[ProductData::FLOOR_PRICE])) {
-            $floor = wc_format_decimal(wp_unslash($_POST[ProductData::FLOOR_PRICE]));
-            $product->update_meta_data(ProductData::FLOOR_PRICE, $floor);
+            $old_floor = $product->get_meta(ProductData::FLOOR_PRICE);
+            $new_floor = wc_format_decimal(wp_unslash($_POST[ProductData::FLOOR_PRICE]));
+
+            if ((string) $old_floor !== (string) $new_floor) {
+                $product->update_meta_data(ProductData::FLOOR_PRICE, $new_floor);
+
+                Logger::log('floor_price_updated', Logger::STATUS_SUCCESS, [
+                    'product_id' => $product->get_id(),
+                    'old_value'  => $old_floor !== '' ? $old_floor : null,
+                    'new_value'  => $new_floor !== '' ? $new_floor : null,
+                    'message'    => 'Lägsta pris ändrat på produktsidan',
+                ]);
+            }
         }
     }
 }
