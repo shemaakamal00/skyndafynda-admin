@@ -26,15 +26,88 @@ class Logger
         global $wpdb;
 
         $wpdb->insert(self::table_name(), [
-            'batch_id'   => $data['batch_id'] ?? null,
+            'batch_id' => $data['batch_id'] ?? null,
             'product_id' => $data['product_id'] ?? null,
-            'action'     => $action,
-            'status'     => $status,
-            'old_value'  => $data['old_value'] ?? null,
-            'new_value'  => $data['new_value'] ?? null,
-            'message'    => $data['message'] ?? null,
-            'user_id'    => get_current_user_id() ?: null,
+            'action' => $action,
+            'status' => $status,
+            'old_value' => $data['old_value'] ?? null,
+            'new_value' => $data['new_value'] ?? null,
+            'message' => $data['message'] ?? null,
+            'user_id' => get_current_user_id() ?: null,
             'created_at' => current_time('mysql'),
         ]);
+    }
+
+    /**
+     * Hämtar loggrader, nyast först. $filters kan innehålla batch och product_id
+     */
+    public static function get_entries(array $filters = [], int $limit = 50, int $offset = 0): array
+    {
+        global $wpdb;
+
+        [$where, $params] = self::build_where($filters);
+        $table = self::table_name();
+
+        $sql = "SELECT * FROM $table $where ORDER BY created_at DESC, id DESC LIMIT %d OFFSET %d";
+        $params[] = $limit;
+        $params[] = $offset;
+
+        return $wpdb->get_results($wpdb->prepare($sql, ...$params));
+    }
+
+    public static function count_entries(array $filters = []): int
+    {
+        global $wpdb;
+
+        [$where, $params] = self::build_where($filters);
+        $table = self::table_name();
+        $sql = "SELECT COUNT(*) FROM $table $where";
+
+        $count = $params ? $wpdb->get_var($wpdb->prepare($sql, ...$params)) : $wpdb->get_var($sql);
+
+        return (int) $count;
+    }
+
+    // Bygger WHERE delen av SQL frågan utifrån filtren
+    private static function build_where(array $filters): array
+    {
+        $conditions = [];
+        $params = [];
+
+        if (!empty($filters['batch_id'])) {
+            $conditions[] = 'batch_id = %s';
+            $params[] = $filters['batch_id'];
+        }
+
+        if (!empty($filters['product_id'])) {
+            $conditions[] = 'product_id = %d';
+            $params[] = (int) $filters['product_id'];
+        }
+
+        $where = $conditions ? 'WHERE ' . implode(' AND ', $conditions) : '';
+
+        return [$where, $params];
+    }
+
+    public static function action_label(string $action): string
+    {
+        $labels = [
+            'floor_price_updated' => 'Lägsta pris ändrat',
+            'price_lowered' => 'Pris sänkt',
+            'batch_undone' => 'Prissänkning ångrad',
+        ];
+
+        return $labels[$action] ?? $action;
+    }
+
+    public static function status_label(string $status): string
+    {
+        $labels = [
+            self::STATUS_SUCCESS => 'Klart',
+            self::STATUS_SKIPPED => 'Hoppades över',
+            self::STATUS_ERROR => 'Fel',
+        ];
+
+        return $labels[$status] ?? $status;
     }
 }

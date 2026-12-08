@@ -41,6 +41,7 @@ class ProductFields
 
     public function save(WC_Product $product): void
     {
+        // Inlämningsdatum
         if (isset($_POST[ProductData::INTAKE_DATE])) {
             $date = sanitize_text_field(wp_unslash($_POST[ProductData::INTAKE_DATE]));
 
@@ -50,20 +51,37 @@ class ProductFields
             }
         }
 
+        // Lägsta pris
         if (isset($_POST[ProductData::FLOOR_PRICE])) {
             $old_floor = $product->get_meta(ProductData::FLOOR_PRICE);
             $new_floor = wc_format_decimal(wp_unslash($_POST[ProductData::FLOOR_PRICE]));
 
-            if ((string) $old_floor !== (string) $new_floor) {
-                $product->update_meta_data(ProductData::FLOOR_PRICE, $new_floor);
+            // Inget har ändrats, så det finns inget att spara eller logga
+            if ((string) $old_floor === (string) $new_floor) {
+                return;
+            }
 
-                Logger::log('floor_price_updated', Logger::STATUS_SUCCESS, [
+            // Lägsta pris får inte vara högre än priset
+            $price = (float) $product->get_regular_price();
+
+            if ($new_floor !== '' && $price > 0 && (float) $new_floor > $price) {
+                Logger::log('floor_price_updated', Logger::STATUS_SKIPPED, [
                     'product_id' => $product->get_id(),
                     'old_value'  => $old_floor !== '' ? $old_floor : null,
-                    'new_value'  => $new_floor !== '' ? $new_floor : null,
-                    'message'    => 'Lägsta pris ändrat på produktsidan',
+                    'new_value'  => $new_floor,
+                    'message'    => 'Lägsta pris kan inte vara högre än priset. Ändringen sparades inte.',
                 ]);
+                return;
             }
+
+            $product->update_meta_data(ProductData::FLOOR_PRICE, $new_floor);
+
+            Logger::log('floor_price_updated', Logger::STATUS_SUCCESS, [
+                'product_id' => $product->get_id(),
+                'old_value'  => $old_floor !== '' ? $old_floor : null,
+                'new_value'  => $new_floor !== '' ? $new_floor : null,
+                'message'    => 'Lägsta pris ändrat på produktsidan',
+            ]);
         }
     }
 }
