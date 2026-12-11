@@ -40,6 +40,9 @@ class LogPage
         ];
         $paged = isset($_GET['paged']) ? max(1, absint($_GET['paged'])) : 1;
 
+        // Antal plagg som fick nytt pris, när admin kommer direkt från en prissänkning
+        $lowered = isset($_GET['lowered']) ? absint($_GET['lowered']) : null;
+
         $total = Logger::count_entries($filters);
         $total_pages = (int) ceil($total / self::PER_PAGE);
         $entries = Logger::get_entries($filters, self::PER_PAGE, ($paged - 1) * self::PER_PAGE);

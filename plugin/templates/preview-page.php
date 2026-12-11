@@ -2,6 +2,7 @@
 
 use SkyndaFynda\AdminPage;
 use SkyndaFynda\PriceRule;
+use SkyndaFynda\PriceLowering;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -11,6 +12,7 @@ if (!defined('ABSPATH')) {
  * @var array $rows
  * @var PriceRule $rule
  * @var int $change_count
+ * @var string $batch_id
  */
 ?>
 <div class="wrap">
@@ -48,8 +50,9 @@ if (!defined('ABSPATH')) {
     </table>
 
     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="sf-confirm">
-        <?php wp_nonce_field('sf_lower_prices'); ?>
-        <input type="hidden" name="action" value="sf_lower_prices">
+        <?php wp_nonce_field(PriceLowering::ACTION); ?>
+        <input type="hidden" name="action" value="<?php echo esc_attr(PriceLowering::ACTION); ?>">
+        <input type="hidden" name="batch_id" value="<?php echo esc_attr($batch_id); ?>">
         <input type="hidden" name="type" value="<?php echo esc_attr($rule->type()); ?>">
         <input type="hidden" name="value" value="<?php echo esc_attr((string) $rule->value()); ?>">
 

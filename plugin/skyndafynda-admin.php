@@ -25,6 +25,7 @@ require_once SF_PLUGIN_DIR . 'includes/class-admin-page.php';
 require_once SF_PLUGIN_DIR . 'includes/class-log-page.php';
 require_once SF_PLUGIN_DIR . 'includes/class-assets.php';
 require_once SF_PLUGIN_DIR . 'includes/class-price-rule.php';
+require_once SF_PLUGIN_DIR . 'includes/class-price-lowering.php';
 
 // Skapar tabellen när pluginet aktiveras
 register_activation_hook(__FILE__, [SkyndaFynda\Installer::class, 'install']);
@@ -39,4 +40,5 @@ add_action('plugins_loaded', function () {
     (new SkyndaFynda\AdminPage())->register();
     (new SkyndaFynda\LogPage())->register();
     (new SkyndaFynda\Assets())->register();
+    (new SkyndaFynda\PriceLowering())->register();
 });

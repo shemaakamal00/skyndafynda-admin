@@ -13,12 +13,18 @@ if (!defined('ABSPATH')) {
  * @var int $paged
  * @var int $total
  * @var int $total_pages
+ * @var int|null $lowered Antal plagg som fick nytt pris, när admin kommer direkt från en prissänkning
  */
 
 ?>
 
 <div class="wrap">
     <h1>SkyndaFynda - historik </h1>
+    <?php if ($lowered !== null) : ?>
+        <div class="notice notice-success">
+            <p>Prissänkningen är klar. <?php echo esc_html((string) $lowered); ?> plagg fick nytt pris.</p>
+        </div>
+    <?php endif; ?>
 
     <?php if ($filters['batch_id'] || $filters['prodcut_id']) : ?>
         <p>

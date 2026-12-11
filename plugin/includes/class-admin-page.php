@@ -143,7 +143,9 @@ class AdminPage
                 'new_price' => $outcome['new_price'],
             ];
         }
-
+        
+        // Unikt ID för den här prissänkningen, så att den inte kan köras två gånger
+        $batch_id = wp_generate_uuid4();
         require SF_PLUGIN_DIR . 'templates/preview-page.php';
     }
 }
