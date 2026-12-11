@@ -1,4 +1,39 @@
 /* Färger för resultatet i historiken */
-.sf-status--success { color: #008a20; }
-.sf-status--skipped { color: #996800; }
-.sf-status--error   { color: #d63638; font-weight: 600; }
+.sf-status--success {
+  color: #008a20;
+}
+.sf-status--skipped {
+  color: #996800;
+}
+.sf-status--error {
+  color: #d63638;
+  font-weight: 600;
+}
+
+/* Filter och prissänkningsruta på översikten */
+.sf-filters {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.sf-rule,
+.sf-confirm {
+  margin-top: 20px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+}
+
+/* Utfall i förhandsvisningen */
+.sf-outcome--lowered {
+  color: #008a20;
+}
+.sf-outcome--clamped {
+  color: #2271b1;
+}
+.sf-outcome--at_floor,
+.sf-outcome--no_floor {
+  color: #996800;
+}

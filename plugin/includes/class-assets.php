@@ -31,5 +31,12 @@ class Assets
             [],
             SF_VERSION
         );
+        wp_enqueue_script(
+            'skyndafynda-admin',
+            SF_PLUGIN_URL . 'assets/js/admin.js',
+            [],
+            SF_VERSION,
+            true
+        );
     }
 }
