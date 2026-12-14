@@ -1,7 +1,7 @@
-# Samma WordPress som lokalt, men med WooCommerce installerat och mitt plugin och tema inkluderat.
+# Samma WordPress som lokalt
 FROM wordpress:latest
 
-# Ladda ner WooCommerce vid installation, så att det finns med i varje deploy
+# Ladda ner WooCommerce vid bygget, så att det finns med i varje deploy
 RUN apt-get update \
     && apt-get install -y --no-install-recommends unzip \
     && rm -rf /var/lib/apt/lists/* \
@@ -10,7 +10,10 @@ RUN apt-get update \
     && rm /tmp/woocommerce.zip
 
 # Mitt plugin
-COPY plugin/ /usr/src/wordpress/wp-content/plugins/skyndafynda-admin/
+COPY plugin/ /usr/src/wordpress/wp-content/plugins/skyndafynda-admin/    
 
 # Mitt tema
 #COPY theme/ /usr/src/wordpress/wp-content/themes/skyndafynda/
+
+# Stänger av de extra modulerna vid varje start och startar sedan WP som vanligt.
+CMD ["bash", "-c", "a2dismod mpm_event mpm_worker || true; a2enmod mpm_prefork; exec docker-entrypoint.sh apache2-foreground"]
