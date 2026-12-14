@@ -42,6 +42,8 @@ class LogPage
 
         // Antal plagg som fick nytt pris, när admin kommer direkt från en prissänkning
         $lowered = isset($_GET['lowered']) ? absint($_GET['lowered']) : null;
+        $undone   = isset($_GET['undone']) ? absint($_GET['undone']) : null;
+        $can_undo = $filters['batch_id'] !== '' && PriceUndo::can_undo($filters['batch_id']);
 
         $total = Logger::count_entries($filters);
         $total_pages = (int) ceil($total / self::PER_PAGE);

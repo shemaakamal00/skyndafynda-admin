@@ -14,6 +14,9 @@ class Logger
     public const STATUS_SUCCESS = 'success';
     public const STATUS_SKIPPED = 'skipped';
     public const STATUS_ERROR = 'error';
+    public const ACTION_FLOOR_UPDATED = 'floor_price_updated';
+    public const ACTION_PRICE_LOWERED = 'price_lowered';
+    public const ACTION_UNDONE = 'batch_undone';
 
     public static function table_name(): string
     {
@@ -82,6 +85,16 @@ class Logger
         if (!empty($filters['product_id'])) {
             $conditions[] = 'product_id = %d';
             $params[] = (int) $filters['product_id'];
+        }
+
+        if (!empty($filters['action'])) {
+            $conditions[] = 'action = %s';
+            $params[]     = $filters['action'];
+        }
+
+        if (!empty($filters['status'])) {
+            $conditions[] = 'status = %s';
+            $params[]     = $filters['status'];
         }
 
         $where = $conditions ? 'WHERE ' . implode(' AND ', $conditions) : '';
