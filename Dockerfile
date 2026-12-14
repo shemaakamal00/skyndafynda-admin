@@ -9,6 +9,8 @@ RUN apt-get update \
     && unzip -q /tmp/woocommerce.zip -d /usr/src/wordpress/wp-content/plugins/ \
     && rm /tmp/woocommerce.zip
 
-# Mitt plugin och tema
+# Mitt plugin
 COPY plugin/ /usr/src/wordpress/wp-content/plugins/skyndafynda-admin/
-COPY theme/  /usr/src/wordpress/wp-content/themes/skyndafynda/
+
+# Mitt tema
+#COPY theme/ /usr/src/wordpress/wp-content/themes/skyndafynda/
