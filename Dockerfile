@@ -16,4 +16,4 @@ COPY plugin/ /usr/src/wordpress/wp-content/plugins/skyndafynda-admin/
 #COPY theme/ /usr/src/wordpress/wp-content/themes/skyndafynda/
 
 # Stänger av de extra modulerna vid varje start och startar sedan WP som vanligt.
-CMD ["bash", "-c", "a2dismod mpm_event mpm_worker || true; a2enmod mpm_prefork; exec docker-entrypoint.sh apache2-foreground"]
+CMD ["bash", "-c", "a2dismod mpm_event mpm_worker || true; a2enmod mpm_prefork; chown -R www-data:www-data /var/www/html/wp-content/uploads; exec docker-entrypoint.sh apache2-foreground"]
