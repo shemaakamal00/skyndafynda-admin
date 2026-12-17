@@ -105,9 +105,9 @@ class Logger
     public static function action_label(string $action): string
     {
         $labels = [
-            'floor_price_updated' => 'Lägsta pris ändrat',
-            'price_lowered' => 'Pris sänkt',
-            'batch_undone' => 'Prissänkning ångrad',
+            self::ACTION_FLOOR_UPDATED => 'Lägsta pris ändrat',
+            self::ACTION_PRICE_LOWERED => 'Pris sänkt',
+            self::ACTION_UNDONE        => 'Prissänkning ångrad',
         ];
 
         return $labels[$action] ?? $action;

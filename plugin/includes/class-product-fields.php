@@ -65,7 +65,7 @@ class ProductFields
             $price = (float) $product->get_regular_price();
 
             if ($new_floor !== '' && $price > 0 && (float) $new_floor > $price) {
-                Logger::log('floor_price_updated', Logger::STATUS_SKIPPED, [
+                Logger::log(Logger::ACTION_FLOOR_UPDATED, Logger::STATUS_SKIPPED, [
                     'product_id' => $product->get_id(),
                     'old_value'  => $old_floor !== '' ? $old_floor : null,
                     'new_value'  => $new_floor,
@@ -76,7 +76,7 @@ class ProductFields
 
             $product->update_meta_data(ProductData::FLOOR_PRICE, $new_floor);
 
-            Logger::log('floor_price_updated', Logger::STATUS_SUCCESS, [
+            Logger::log(Logger::ACTION_FLOOR_UPDATED, Logger::STATUS_SUCCESS, [
                 'product_id' => $product->get_id(),
                 'old_value'  => $old_floor !== '' ? $old_floor : null,
                 'new_value'  => $new_floor !== '' ? $new_floor : null,

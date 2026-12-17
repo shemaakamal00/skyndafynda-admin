@@ -1,10 +1,12 @@
 <?php get_header(); ?>
 
-<?php while (have_posts()) : the_post(); ?>
-    <article <?php post_class('page-content'); ?>>
-        <h1><?php the_title(); ?></h1>
-        <?php the_content(); ?>
-    </article>
-<?php endwhile; ?>
+<div class="container page-wrap">
+    <?php while (have_posts()) : the_post(); ?>
+        <article <?php post_class('page-content'); ?>>
+            <h1 class="page-title"><?php the_title(); ?></h1>
+            <?php the_content(); ?>
+        </article>
+    <?php endwhile; ?>
+</div>
 
 <?php get_footer(); ?>

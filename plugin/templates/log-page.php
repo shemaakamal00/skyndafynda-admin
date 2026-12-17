@@ -48,7 +48,7 @@ if (!defined('ABSPATH')) {
         </form>
     <?php endif; ?>
 
-    <?php if ($filters['batch_id'] || $filters['prodcut_id']) : ?>
+    <?php if ($filters['batch_id'] || $filters['product_id']) : ?>
         <p>
             Visar <?php echo esc_html((string) $total); ?> händelser.
             <a href="<?php echo esc_url(LogPage::url()); ?>">Visa all historik</a>

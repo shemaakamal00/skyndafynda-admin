@@ -3,7 +3,7 @@
 /** 
  * Plugin Name: SkyndaFynda Admin
  * Description: Sänk priser på flera plagg samtidigt, med säljarens lägsta pris som gräns.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Author: Shemaa Kamal
  * Requires Plugins: woocommerce
  */
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('SF_VERSION', '0.1.0');
+define('SF_VERSION', '0.2.0');
 define('SF_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SF_PLUGIN_URL', plugin_dir_url(__FILE__));
 

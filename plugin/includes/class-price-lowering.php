@@ -75,7 +75,7 @@ class PriceLowering
             $product = wc_get_product($id);
 
             if (!$product) {
-                Logger::log('price_lowered', Logger::STATUS_ERROR, [
+                Logger::log(Logger::ACTION_PRICE_LOWERED, Logger::STATUS_ERROR, [
                     'batch_id' => $batch_id,
                     'product_id' => $id,
                     'message' => 'Plagget finns inte längre.',
@@ -84,7 +84,7 @@ class PriceLowering
             }
 
             if (!$product->is_in_stock()) {
-                Logger::log('price_lowered', Logger::STATUS_SKIPPED, [
+                Logger::log(Logger::ACTION_PRICE_LOWERED, Logger::STATUS_SKIPPED, [
                     'batch_id' => $batch_id,
                     'product_id' => $id,
                     'message' => 'Plagget har sålts.',
@@ -97,7 +97,7 @@ class PriceLowering
             $outcome = $rule->apply($current, ProductData::floor_price($product));
 
             if ($outcome['new_price'] === null) {
-                Logger::log('price_lowered', Logger::STATUS_SKIPPED, [
+                Logger::log(Logger::ACTION_PRICE_LOWERED, Logger::STATUS_SKIPPED, [
                     'batch_id' => $batch_id,
                     'product_id' => $id,
                     'old_value' => wc_format_decimal($current),
@@ -110,7 +110,7 @@ class PriceLowering
                 $product->set_sale_price(wc_format_decimal($outcome['new_price']));
                 $product->save();
 
-                Logger::log('price_lowered', Logger::STATUS_SUCCESS, [
+                Logger::log(Logger::ACTION_PRICE_LOWERED, Logger::STATUS_SUCCESS, [
                     'batch_id' => $batch_id,
                     'product_id' => $id,
                     'old_value' => wc_format_decimal($current),
@@ -122,7 +122,7 @@ class PriceLowering
 
                 $changed++;
             } catch (Exception $e) {
-                Logger::log('price_lowered', Logger::STATUS_ERROR, [
+                Logger::log(Logger::ACTION_PRICE_LOWERED, Logger::STATUS_ERROR, [
                     'batch_id' => $batch_id,
                     'product_id' => $id,
                     'old_value' => wc_format_decimal($current),

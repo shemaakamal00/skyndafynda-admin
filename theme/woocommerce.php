@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-<div class="shop-content">
+<div class="container page-wrap shop-content">
     <?php woocommerce_content(); ?>
 </div>
 
