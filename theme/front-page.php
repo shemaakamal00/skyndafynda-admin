@@ -72,7 +72,7 @@ $on_sale    = wc_get_product_ids_on_sale();
         </div>
         <div class="usp">
             <?php echo skyndafynda_icon('tag'); ?>
-            <div><p class="usp__title">Priset har sänkts</p><p class="usp__text">Ju längre plagget hänger, desto billigare</p></div>
+            <div><p class="usp__title">Priset sänks</p><p class="usp__text">Ju längre plagget hänger, desto billigare</p></div>
         </div>
         <div class="usp">
             <?php echo skyndafynda_icon('hanger'); ?>

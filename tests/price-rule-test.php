@@ -10,7 +10,7 @@ function check(string $name, $actual, $expected): void
     if ($actual === $expected) {
         echo "GODKÄNT $name" . PHP_EOL;
     } else {
-        echo "Icke godkänt $name - fick" . var_export($actual, true) . ', väntande' . var_export($expected, true) . PHP_EOL;
+        echo "Icke godkänt $name - fick " . var_export($actual, true) . ', väntade ' . var_export($expected, true) . PHP_EOL;
     }
 }
 

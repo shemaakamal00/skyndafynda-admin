@@ -17,10 +17,6 @@
     <header class="site-header">
         <div class="container site-header__inner">
             <a class="site-logo" href="<?php echo esc_url(home_url('/')); ?>">Skynda<em>Fynda</em></a>
-            <?php echo skyndafynda_icon('hanger'); ?>
-            <span class="site-logo__name">SkyndaFynda</span>
-            <span class="site-logo__tag">Secondhand</span>
-            </a>
 
             <?php
             wp_nav_menu([
