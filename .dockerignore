@@ -3,3 +3,4 @@ vendor
 stubs
 tests
 .vscode
+.seed
